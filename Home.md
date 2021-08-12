@@ -1,1 +1,1 @@
-* [paper summarization]()
+* [paper summarization](https://github.com/PAIka2k/Sketch-to-Photo-Synthesis/wiki/Paper-Summarization)
