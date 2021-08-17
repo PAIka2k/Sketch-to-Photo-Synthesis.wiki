@@ -38,4 +38,22 @@ We propose to jointly learn a sketch-to-photo translation network and a photo-to
 > 본 논문은 open-domain 사진들을 스케치에 맵핑하기 위해 스케치-사진 변환 네트워크와 사진-스케치 변화 네트워크를 함께 학습시키는 것을 제안합니다.
 
 With the bridge of the photo-to-sketch generation, we can generalize the learned correspondence between in-domain freehand sketches and photos to open-domain categories.
->
+> 사진-스케치 생성을 사용함으로써, in-domain 스케치, 사진과 open-domain 카테고리사이의 학습된 일치를 일반화할 수 있습니다.
+
+Still, there is an unignorable domain gap between synthesized sketches and real ones, which prevents the generator from generalizing the learned correspondence to real sketches and synthesizing realistic photos for open-domain classes.
+> 여전히 생성된 스케치와 실제 스케치 간에 무시할 수 없는 차이가 존재합니다. 이 차이는 생성기가 실제 스케치와 일치하도록 학습되는 것의 일반화를 방해하고 open-domain 클래스들에 대한 실제 사진 생성에 방해합니다.
+
+To further mitigate its influence on the generator and leverage the output quality of open-domain translation, we introduce a simple yet effective random-mixed sampling strategy that considers a certain proportion of fake sketches as real ones blindly for all categories.
+> Domain gap이 생성기에 주는 영향을 줄이고 open-domain 변환 성능을 조절하기 위해, 본 논문은 심플하지만 효과적인 "random-mixed sampling strategy"를 제안합니다. random-mixed sampling strategy는 모든 카테고리의 가짜 스케치들 중 특정 부분을 실제 스케치로 간주하는 방식입니다.
+
+With the proposed framework and training strategy, our model is able to synthesize a photo-realistic output even for sketches of unseen classes.
+> 제안된 프레임워크와 학습 전략과 함께, 본 논문의 모델은 보이지 않은 클래스들의 스케치에 대해서도 현실적인 사진 아웃풋을 생성할 수 있습니다.
+
+* We propose the adversarial open-domain adaption (AODA) framework as the first attempt to solve the open-domain multi-class sketch-to-photo synthesis problem by learning to generate the missing freehand sketches.
+> 본 논문은 손실된 스케치를 생성하는 것을 학습함으로써 open-domain multi-class 스케치-사진 생성 문제를 해결하기 위한 첫번째 시도로 AODA 프레임워크를 제안합니다.
+
+* We introduce an open-domain training strategy by considering certain fake sketches as real ones to reduce the generator’s bias of synthesized sketches and leverage the generalization of adversarial domain adaption, thus achieve more faithful generation for open-domain classes.
+> 본 논문은 open-domain 특정 가짜 스케치들을 실제 스케치로 간주해 생성기의 생성된 스케치에 대한 편향을 줄이고 적대적 도메인 적용의 일반화를 조절하는 학습 전략을 소개합니다. 이를 통해 open-domain에 대한 더욱 믿을만한 생성이 가능합니다.
+
+* Our network provides, as a byproduct, a high-quality freehand sketch extractor for arbitrary photos. Extensive experiments and user studies on diverse datasets demonstrate that our model can faithfully synthesize realistic photos for different categories of open-domain freehand sketches.
+> 본 논문은 부산물로 높은 성능의 추상적사진으로 부터 스케치를 추출하는 추출기를 제공합니다. 광범위한 실험과 유저들의 다양한 데이터셋에 대한 연구들은 본 논문의 모델이 open-domain 스케치의 다른 카테고리에 대한 사진들을 잘 생성하는 것을 증명합니다.
