@@ -36,5 +36,19 @@ From the left two columns in Figure 3, we can see that the model is able to gene
 > Figure 3의 왼쪽 두개의 컬럼을 보면, 모델이 생성된 스케치들로부터 실제 사진과같은 아웃풋을 생성할 수 있는것을 확인할 수 있습니다.
 
 However, it fails on real freehand sketches, as shown in the right two columns: even it can generate the correct color and texture conditioned by the input label, it cannot understand the basic structure of real sketches (e.g. distinguish the object from the background).
-> 그러나, 
- 
+> 그러나 오른쪽 두개의 컬럼을 보면, 해당 모델은 실제 손으로 그린 스케치에 대해서는 좋은 결과를 보여주지 못하는 것을 확인할 수 있습니다: 특정 인풋 레이블에 대해서는 알맞은 색과 질감을 생성할 수 있지만, 실제 스케치의 기본 구조는 이해하지 못하고 있습니다(e.g. 배경과 객체간 구별).
+
+The reason is, even visually similar, the real and fake sketches are still distinguishable for the model.
+> 그 이유는, 시각적으로는 비슷해 보이지만, 모델의 입장에서 실제 스케치와 가짜 스케치는 여전히 구별할 수 있기 때문입니다. 
+
+This strategy cannot guarantee that the model can generalize from the synthesized data to the real freehand sketches, especially for the multi-class generation.
+> 이 전략은 모델이 생성된 데이터로부터 실제 손으로 그린 스케치를 일반화한다는 것을 보장할 수 없습니다. 특히 Multi-class의 경우에.
+
+Thus, simply using the synthesized sketch to replace the missing freehand sketches cannot ensure photo-realistic generation.
+> 그러므로, 단순히 생성된 스케치를 존재하지 않은 스케치로 대체하는 것은 실제 사진과 같은 데이터의 생성을 보장할 수 없습니다.
+
+### 3.2. Our Method
+
+<a href="https://imgur.com/2aVFmmO"><img src="https://i.imgur.com/2aVFmmOl.png" title="source: imgur.com" /></a>
+
+As shown in Figure 4, our framework mainly consists of the following parts: two generators: a photo-to-sketch generator `GA`, and a multi-class sketch-to-photo generator `GB` that takes sketch `s` and class label `7s` as input; two discriminators `DA` and `DB` that encourage the generators to synthesize outputs indistinguishable from the sketch domain `S` and photo domain `P`, respectively; and a classifier `R` that predicts class labels for both real photos `p` and fake photos `GB(s,7s)` to ensure that the output is truly conditioned on the input label `7s`.
