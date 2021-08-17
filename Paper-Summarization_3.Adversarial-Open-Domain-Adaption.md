@@ -22,7 +22,7 @@ This is because edges and freehand sketches are very different: freehand sketche
 Due to this domain gap, sketch-to-photo generators trained on the edge inputs usually cannot learn shape rectification, thus fail to generalize to freehand sketches.
 > 이러한 도메인간의 차이 때문에, 경계선 인풋으로 학습된 도면-사진 생성기는 보통 형태의 수정까지는 학습하지 못하므로 손으로 그린 스케치로의 일반화는 불가능합니다.
 
-<a href="https://imgur.com/cNRkhQW"><img src="https://i.imgur.com/cNRkhQWt.png" title="source: imgur.com" /></a>
+<a href="https://imgur.com/cNRkhQW"><img src="https://i.imgur.com/cNRkhQWh.png" title="source: imgur.com" /></a>
 
 **Synthesized sketches** Another intuitive solution for open-domain generation is to enrich the training set of unseen classes `M` with sketches synthesized by a pre-trained photo-to-sketch generator [46].
 
