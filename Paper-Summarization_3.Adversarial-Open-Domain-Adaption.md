@@ -51,4 +51,16 @@ Thus, simply using the synthesized sketch to replace the missing freehand sketch
 
 <a href="https://imgur.com/2aVFmmO"><img src="https://i.imgur.com/2aVFmmOh.png" title="source: imgur.com" /></a>
 
-As shown in Figure 4, our framework mainly consists of the following parts: two generators: a photo-to-sketch generator `GA`, and a multi-class sketch-to-photo generator `GB` that takes sketch `s` and class label `7s` as input; two discriminators `DA` and `DB` that encourage the generators to synthesize outputs indistinguishable from the sketch domain `S` and photo domain `P`, respectively; and a classifier `R` that predicts class labels for both real photos `p` and fake photos `GB(s,7s)` to ensure that the output is truly conditioned on the input label `7s`.
+As shown in Figure 4, our framework mainly consists of the following parts: two generators: a photo-to-sketch generator `GA`, and a multi-class sketch-to-photo generator `GB` that takes sketch `s` and class label `7s` as input; 
+> Figure 4를 보면, 본 논문의 프레임워크는 다음과 같이 구성되어 있습니다.: <br>
+두개의 생성기: 사진-스케치 생성기 `GA`, 스케치 `s`와 클래스 레이블 `7s`를 인풋으로 하는 멀티클래스 스케치-사진 생성기 `GB`
+
+two discriminators `DA` and `DB` that encourage the generators to synthesize outputs indistinguishable from the sketch domain `S` and photo domain `P`, respectively; 
+>:생성기로 하여금 스케치 도메인 `S`와 사진 도메인 `P`를 구분할 수 없도록 하는 아웃풋을 생성하도록하는 두개의 감별기 `DA`와 `DB` (도메인 간 gap을 줄이도록)
+
+and a classifier `R` that predicts class labels for both real photos `p` and fake photos `GB(s,7s)` to ensure that the output is truly conditioned on the input label `7s`.
+>; 아웃풋이 실제로 인풋 레이블 `7s` 조건 하에 나오는지를 보장하기 위한 실제 사진 `p`와 가짜 사진 `GB(s,7s)`의 클래스 레이블을 예측하는 분류기 `R`
+
+Our AODA framework is trained with the unpaired sketch and photo data.
+> AODA 프레임워크는 짝이 지어지지 않은 스케치와 사진 데이터로 학습되었습니다.
+
