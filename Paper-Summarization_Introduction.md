@@ -34,6 +34,8 @@ In recent years, [79, 44, 25, 34, 31, 46] aim to learn from unpaired sketches an
 To resolve this challenging task, we propose an Adversarial Open Domain Adaption (AODA) framework that for the first time learns to synthesize the absent freehand sketches and makes the unsupervised open-domain adaption possible, as illustrated in Figure 1.
 > 스케치가 부족한 문제를 해결하기 위해, 본 논문은 AODA 프레임워크를 제안합니다. Figure 1에 설명된 것 처럼, AODA는 처음으로 부족한 스케치를 생성하기 위해 학습하고, 그 다음 비지도 open-domain에의 적용을 가능하게 합니다.
 
+<a href="https://imgur.com/lbHTdya"><img src="https://i.imgur.com/lbHTdyah.png" title="source: imgur.com" /></a>
+
 We propose to jointly learn a sketch-to-photo translation network and a photo-to-sketch translation network for mapping the open-domain photos into the sketches with the GAN priors.
 > 본 논문은 open-domain 사진들을 스케치에 맵핑하기 위해 스케치-사진 변환 네트워크와 사진-스케치 변화 네트워크를 함께 학습시키는 것을 제안합니다.
 
