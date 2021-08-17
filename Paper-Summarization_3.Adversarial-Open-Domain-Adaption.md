@@ -25,5 +25,16 @@ Due to this domain gap, sketch-to-photo generators trained on the edge inputs us
 <a href="https://imgur.com/cNRkhQW"><img src="https://i.imgur.com/cNRkhQWl.png" title="source: imgur.com" /></a>
 
 **Synthesized sketches** Another intuitive solution for open-domain generation is to enrich the training set of unseen classes `M` with sketches synthesized by a pre-trained photo-to-sketch generator [46].
+> Open-domain 생성의 또다른 직관적 해결책은 기 학습된 사진-스케치 생성기로부터 생성된 in-domain에 없는 클래스 `M`에 대한 스케치를 활용해 학습 데이터셋의 양을 늘리는 방법입니다.
 
+Figure 3 shows the result from a model trained with pre-extracted sketches on Scribble[19] and QMUL-Sketch dataset [75, 64, 46], where the photo-to-sketch extractor is trained with the in-domain classes of the training set.
+> Figure 3은 "Scribble" 데이터셋과 "QMUL-Sketch" 데이터셋(두 데이터셋 모두 사진-스케치 추출기는 in-domain 클래스로 학습됨)으로 부터 기 추출된 스케치를 활용해 훈련한 모델의 결과를 보여줍니다.
+
+<a href="https://imgur.com/dWtdzDX"><img src="https://i.imgur.com/dWtdzDXm.png" title="source: imgur.com" /></a>
+
+From the left two columns in Figure 3, we can see that the model is able to generate photo-realistic outputs from synthesized sketches.
+> Figure 3의 왼쪽 두개의 컬럼을 보면, 모델이 생성된 스케치들로부터 실제 사진과같은 아웃풋을 생성할 수 있는것을 확인할 수 있습니다.
+
+However, it fails on real freehand sketches, as shown in the right two columns: even it can generate the correct color and texture conditioned by the input label, it cannot understand the basic structure of real sketches (e.g. distinguish the object from the background).
+> 그러나, 
  
