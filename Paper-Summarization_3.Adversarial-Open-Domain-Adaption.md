@@ -30,7 +30,7 @@ Due to this domain gap, sketch-to-photo generators trained on the edge inputs us
 Figure 3 shows the result from a model trained with pre-extracted sketches on Scribble[19] and QMUL-Sketch dataset [75, 64, 46], where the photo-to-sketch extractor is trained with the in-domain classes of the training set.
 > Figure 3은 "Scribble" 데이터셋과 "QMUL-Sketch" 데이터셋(두 데이터셋 모두 사진-스케치 추출기는 in-domain 클래스로 학습됨)으로 부터 기 추출된 스케치를 활용해 훈련한 모델의 결과를 보여줍니다.
 
-<a href="https://imgur.com/dWtdzDX"><img src="https://i.imgur.com/dWtdzDXm.png" title="source: imgur.com" /></a>
+<a href="https://imgur.com/dWtdzDX"><img src="https://i.imgur.com/dWtdzDXl.png" title="source: imgur.com" /></a>
 
 From the left two columns in Figure 3, we can see that the model is able to generate photo-realistic outputs from synthesized sketches.
 > Figure 3의 왼쪽 두개의 컬럼을 보면, 모델이 생성된 스케치들로부터 실제 사진과같은 아웃풋을 생성할 수 있는것을 확인할 수 있습니다.
