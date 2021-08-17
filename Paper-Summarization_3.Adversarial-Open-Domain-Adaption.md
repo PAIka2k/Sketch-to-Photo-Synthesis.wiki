@@ -49,6 +49,6 @@ Thus, simply using the synthesized sketch to replace the missing freehand sketch
 
 ### 3.2. Our Method
 
-<a href="https://imgur.com/2aVFmmO"><img src="https://i.imgur.com/2aVFmmOl.png" title="source: imgur.com" /></a>
+<a href="https://imgur.com/2aVFmmO"><img src="https://i.imgur.com/2aVFmmOh.png" title="source: imgur.com" /></a>
 
 As shown in Figure 4, our framework mainly consists of the following parts: two generators: a photo-to-sketch generator `GA`, and a multi-class sketch-to-photo generator `GB` that takes sketch `s` and class label `7s` as input; two discriminators `DA` and `DB` that encourage the generators to synthesize outputs indistinguishable from the sketch domain `S` and photo domain `P`, respectively; and a classifier `R` that predicts class labels for both real photos `p` and fake photos `GB(s,7s)` to ensure that the output is truly conditioned on the input label `7s`.
