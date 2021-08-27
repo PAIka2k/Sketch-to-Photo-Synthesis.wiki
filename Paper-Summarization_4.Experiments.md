@@ -60,19 +60,20 @@ The loss for training the generator is composed of four parts: the adversarial l
 <a href="https://imgur.com/i3QxyOj"><img src="https://i.imgur.com/i3QxyOj.png" title="source: imgur.com" /></a>
 
 Note that only the classification loss of the generated photo GB(s; 7s) is used to optimize the generators.
-> 
+> 생성된 사진 GB(s; 7s)의 classification loss는 생성기를 최적화하기위해서만 사용됩니다.
 
 Then we update the discriminators DA and DB with the following loss functions, respectively:
->
+> 그 다음 우리는 판별기 DA와 DB를 다음 손실함수로 업데이트합니다.
 
 <a href="https://imgur.com/skVpT8A"><img src="https://i.imgur.com/skVpT8A.png" title="source: imgur.com" /></a>
 
 Then we calculate the classification loss of both real and synthesized photos and optimize the classifier:
+> 그 실제 사진과 생성된 사진의 classification loss를 계산하여 분류기를 최적화합니다.
 
 <a href="https://imgur.com/9atVaRa"><img src="https://i.imgur.com/9atVaRa.png" title="source: imgur.com" /></a>
 
 Real images and their labels enable the classifier to learn the decision boundary for each class, and the synthesized images can force the classifier to treat the fake images as the real ones and provide discriminant outputs regardless of their domain gap. 
->
+> t
 
 For this reason, the classifier needs to be trained jointly with the other parts of our framework.
 >
